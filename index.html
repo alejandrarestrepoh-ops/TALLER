@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Evaluación de Fisioterapia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <section>
+            <header>
+                <h1>Formulario de Evaluación de Fisioterapia</h1>
+                <p>Registro de cita médica y evaluación del paciente</p>
+            </header>
+        </section>
+
+        <!-- Formulario principal -->
+        <section>
+            <form action="#" method="post">
+                <!-- DATOS DEL PACIENTE -->
+                <article class="card">
+                    <h2>Datos del paciente</h2>
+                    <div class="campo">
+                        <label for="nombre">Nombre completo:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" required>
+                    </div>
+                    <div class="campo">
+                        <label for="identificacion">Identificación (número):</label>
+                        <input type="text" id="identificacion" name="identificacion" placeholder="Ej: 1112782922" required>
+                    </div>
+                    <div class="campo">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3248563451">
+                    </div>
+                    <div class="campo">
+                        <label for="correo">Correo electrónico:</label>
+                        <input type="email" id="correo" name="correo" placeholder="ejemplo@email.com">
+                    </div>
+                </article>
+
+                <!-- CITAS PREVIAS -->
+                <article class="card">
+                    <h2>Citas previas</h2>
+                    <div class="campo">
+                        <p>¿Ha tenido citas previas?</p>
+                        <label><input type="radio" name="citas_previas" value="si"> Sí</label>
+                        <label><input type="radio" name="citas_previas" value="no" checked> No</label>
+                    </div>
+                    <div class="campo">
+                        <label for="cuantas_citas">¿Cuántas?</label>
+                        <input type="number" id="cuantas_citas" name="cuantas_citas" value="0" min="0">
+                    </div>
+                    <div class="campo">
+                        <label for="fechas_citas">Lista de fechas aproximadas (separadas por comas):</label>
+                        <input type="text" id="fechas_citas" name="fechas_citas" placeholder="Ej: 10/10/2023, 15/11/2023, 05/12/2023">
+                    </div>
+                </article>
+
+                <!-- ESTADO DE SALUD ACTUAL -->
+                <article class="card">
+                    <h2>Estado de salud actual</h2>
+                    <div class="campo">
+                        <label for="motivo_consulta">Motivo de consulta:</label>
+                        <textarea id="motivo_consulta" name="motivo_consulta" rows="3" placeholder="Describa el motivo de su consulta"></textarea>
+                    </div>
+                    <div class="campo">
+                        <label>Nivel de dolor (escala 1-10):</label>
+                        <div class="rango">
+                            <span>1</span>
+                            <input type="range" id="dolor" name="dolor" min="1" max="10" value="1">
+                            <span>10</span>
+                        </div>
+                        <output for="dolor" id="valor_dolor">1</output>
+                    </div>
+                    <div class="campo">
+                        <p>Zona afectada:</p>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="zona" value="cuello"> Cuello</label>
+                            <label><input type="checkbox" name="zona" value="espalda"> Espalda</label>
+                            <label><input type="checkbox" name="zona" value="hombro"> Hombro</label>
+                            <label><input type="checkbox" name="zona" value="rodilla"> Rodilla</label>
+                            <label><input type="checkbox" name="zona" value="cadera"> Cadera</label>
+                            <label><input type="checkbox" name="zona" value="tobillo"> Tobillo</label>
+                            <label><input type="checkbox" name="zona" value="muneca"> Muñeca</label>
+                            <label><input type="checkbox" name="zona" value="mano"> Mano</label>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD REALIZADA EN LA CITA -->
+                <article class="card">
+                    <h2>Actividad realizada en la cita</h2>
+                    <div class="campo">
+                        <label>Tipo de terapia:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="terapia" value="manual"> Manual</label>
+                            <label><input type="checkbox" name="terapia" value="electro"> Electroestimulación</label>
+                            <label><input type="checkbox" name="terapia" value="ultrasonido"> Ultrasonido</label>
+                            <label><input type="checkbox" name="terapia" value="kinesio"> Kinesioterapia</label>
+                            <label><input type="checkbox" name="terapia" value="punción"> Punción seca</label>
+                            <label><input type="checkbox" name="terapia" value="masoterapia"> Masoterapia</label>
+                            <label><input type="checkbox" name="terapia" value="ejercicio"> Ejercicio terapéutico</label>
+                            <label><input type="checkbox" name="terapia" value="otro"> Otro</label>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="duracion">Duración (minutos):</label>
+                        <input type="number" id="duracion" name="duracion" value="45" min="0" step="5">
+                    </div>
+                    <div class="campo">
+                        <label for="observaciones">Observaciones:</label>
+                        <textarea id="observaciones" name="observaciones" rows="4" placeholder="Detalle las observaciones de la terapia"></textarea>
+                    </div>
+                </article>
+
+                <!-- Botón de envío -->
+                <div class="boton-enviar">
+                    <button type="submit">Registrar cita</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Centro de Fisioterapia Integral - Todos los derechos reservados.</p>
+        <p>Contacto: citas@fisioterapia.com | Tel: +57 601 123 4567</p>
+    </footer>
+
+</body>
+</html>
